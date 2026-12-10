@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinPlain — Your crypto, in plain words</title>
+<meta name="description" content="CoinPlain tells you what your crypto is worth in plain words. Type in what you hold and see the value, what changed today, and a simple daily summary. Live prices by CoinGecko.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317603f'/%3E%3Ctext x='16' y='21' font-size='15' text-anchor='middle' fill='%23fbf6ec' font-family='Georgia,serif'%3E%C2%A3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">&#9679;</span>
+    <div>
+      <h1>CoinPlain</h1>
+      <p class="tagline">Your crypto, in plain words.</p>
+    </div>
+  </div>
+  <div class="status">
+    <span id="data-pill" class="pill">Connecting to CoinGecko&hellip;</span>
+    <span id="last-updated" class="muted">Prices not loaded yet</span>
+    <button id="refresh-btn" class="btn">Refresh prices</button>
+  </div>
+</header>
+
+<main>
+  <section class="summary-card" aria-label="Today in plain words">
+    <h2>Today, in plain words</h2>
+    <p id="total-line" class="total-line">Add the coins you hold below and CoinPlain will tell you what they are worth.</p>
+    <p id="change-line" class="change-line muted"></p>
+    <p id="summary-line" class="summary-line"></p>
+    <p class="muted small">Prices are live, in US dollars. Data by CoinGecko.</p>
+  </section>
+
+  <section class="panel" aria-label="Your holdings">
+    <div class="panel-head">
+      <h2>Your holdings</h2>
+      <span class="muted small">Saved on this device only. Nothing leaves your browser.</span>
+    </div>
+    <p class="muted small">Type in how much of each coin you hold. CoinPlain works out what it is worth and what changed today.</p>
+    <div id="holdings">
+      <p class="muted">Loading prices&hellip;</p>
+    </div>
+    <div class="add-row">
+      <label class="visually-hidden" for="add-coin">Choose a coin</label>
+      <select id="add-coin"></select>
+      <label class="visually-hidden" for="add-amount">Amount you hold</label>
+      <input id="add-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount you hold, for example 0.5">
+      <button id="add-btn" class="btn">Add to my holdings</button>
+    </div>
+    <div class="holdings-actions">
+      <button id="example-btn" class="btn secondary">Try an example</button>
+      <button id="clear-btn" class="btn secondary">Clear all</button>
+    </div>
+    <p id="holdings-note" class="muted small"></p>
+  </section>
+
+  <section class="panel" aria-label="How much is it worth">
+    <div class="panel-head">
+      <h2>How much is it worth?</h2>
+      <span class="muted small">A quick check, no need to add it to your holdings</span>
+    </div>
+    <div class="add-row">
+      <label class="visually-hidden" for="check-coin">Choose a coin</label>
+      <select id="check-coin"></select>
+      <label class="visually-hidden" for="check-amount">Amount</label>
+      <input id="check-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount, for example 2" value="1">
+      <button id="check-btn" class="btn">Check the value</button>
+    </div>
+    <p id="check-result" class="check-result">Pick a coin and an amount to see what it is worth right now.</p>
+  </section>
+
+  <section class="panel solana-panel" aria-label="Solana corner">
+    <div class="panel-head">
+      <h2>Solana corner</h2>
+      <span class="muted small">SOL and the top Solana tokens, in plain words</span>
+    </div>
+    <p class="muted small">Data by CoinGecko.</p>
+    <div id="solana-list">
+      <p class="muted">Loading Solana tokens&hellip;</p>
+    </div>
+    <div class="wallet-box">
+      <h3>Check a Solana wallet</h3>
+      <p class="muted small">Connect Phantom to see your own SOL balance, or paste any Solana address to look it up. CoinPlain only reads the balance. It never asks for your keys and never moves anything.</p>
+      <div class="wallet-actions">
+        <button id="connect-wallet" class="btn">Connect Phantom wallet</button>
+        <span class="muted small">or</span>
+        <label class="visually-hidden" for="wallet-address">Solana address</label>
+        <input id="wallet-address" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Paste a Solana address">
+        <button id="lookup-btn" class="btn">Look up this address</button>
+      </div>
+      <p id="wallet-line" class="wallet-line muted">No wallet checked yet.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Popular coins today">
+    <div class="panel-head">
+      <h2>Popular coins today</h2>
+      <span class="muted small">The biggest coins by market value</span>
+    </div>
+    <p class="muted small">Data by CoinGecko.</p>
+    <div id="popular-list">
+      <p class="muted">Loading popular coins&hellip;</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>. Prices and market data are CoinGecko data; CoinPlain turns them into plain words. Not financial advice.</p>
+  <p><a href="https://github.com/Da2ja3/coinplain" target="_blank" rel="noopener">CoinPlain on GitHub</a> &middot; Built for the Superteam x CoinGecko Long Tail hackathon, Consumer Apps track, December 2026.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
